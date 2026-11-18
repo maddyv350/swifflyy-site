@@ -28,36 +28,32 @@
       src: url('assets/assets/fonts/google/Caveat-Bold.ttf') format('truetype');
     }
     html, body { margin: 0; height: 100%; background: #fbf8f1; }
-    /* Paper splash: covers the blank canvas until Flutter paints its first
-       frame (see the flutter-first-frame listener below). */
+    /* Coral preloader, like the app's native launch screen: covers the blank
+       canvas until Flutter paints its first frame — the coral splash — so
+       the two read as one screen (see the flutter-first-frame listener). */
     #splash {
       position: fixed; inset: 0; z-index: 10;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #fbf8f1; color: #1f1d1b;
+      background: #d94f3a; color: #fbf8f1;
       transition: opacity .25s ease;
     }
     #splash .mark {
       font-family: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
-      font-size: 56px; font-weight: 700; color: #d94f3a; letter-spacing: -1.5px; line-height: 1;
-    }
-    #splash .sub {
-      margin-top: 10px;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #7a766f;
+      font-size: 56px; font-weight: 700; color: #fbf8f1; letter-spacing: -1.5px; line-height: 1;
     }
     #splash .pen {
-      width: 40px; height: 40px; margin-top: 28px; border-radius: 50%;
-      border: 1.5px solid #2a2724; border-top-color: #d94f3a;
+      width: 28px; height: 28px; margin-top: 24px; border-radius: 50%;
+      border: 2px solid rgba(251, 248, 241, .35); border-top-color: #fbf8f1;
       animation: spin 1s linear infinite;
     }
     #splash.gone { opacity: 0; pointer-events: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #splash .pen { animation: none; } }
   </style>
 </head>
 <body>
   <div id="splash" aria-hidden="true">
     <div class="mark">swifflyy</div>
-    <div class="sub">setting things up</div>
     <div class="pen"></div>
   </div>
   <script>

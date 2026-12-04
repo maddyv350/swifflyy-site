@@ -2,97 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' https://api.swifflyy.com; upgrade-insecure-requests" />
-
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-W5ZQ84TK');
-    </script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = 'https://www.clarity.ms/tag/' + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', 'yj4820c706');
-    </script>
-    <!-- End Microsoft Clarity -->
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fbf7ef" />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href="https://swifflyy.com/waitlist/" />
-
-    <!-- This page is deliberately outside the coming-soon gate: it is the link
-         we hand out while the landing page is still hidden. -->
-    <title>Swifflyy waitlist - dropping this December on Church Street, Bengaluru</title>
-    <meta
-      name="description"
-      content="Swifflyy is a location-first dating app launching this December on Church Street, Bengaluru, with more cities soon after. Save your spot on the waitlist, or set up your whole profile now and walk in on launch day."
-    />
-
-    <meta property="og:site_name" content="Swifflyy" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:title" content="Swifflyy waitlist - dropping this December on Church Street" />
-    <meta
-      property="og:description"
-      content="Save your spot, or set up your profile before we launch on Church Street, Bengaluru this December."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://swifflyy.com/waitlist/" />
-    <meta property="og:image" content="https://swifflyy.com/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Swifflyy waitlist - dropping this December on Church Street" />
-    <meta
-      name="twitter:description"
-      content="Save your spot, or set up your profile before we launch on Church Street, Bengaluru this December."
-    />
-    <meta name="twitter:image" content="https://swifflyy.com/og-image.png" />
-
-    <link rel="preload" href="/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="/assets/waitlist-DLZYuVqW.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/index-CwOp52VR.js">
-    <link rel="modulepreload" crossorigin href="/assets/WaitlistForm-fNVeMufE.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Dh359cbQ.css">
+    <!-- swifflyy.com/waitlist/ was retired on 5 Dec 2026, once the app was out.
+         Old posts and ads still point here, so hand them on to /get/
+         (the smart download link), tagged s=waitlist unless the link had its own. -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://swifflyy.com/get/" />
+    <title>Swifflyy</title>
+    <script>
+      (function () {
+        var s = new URLSearchParams(location.search).get('s') || 'waitlist';
+        location.replace('/get/?s=' + encodeURIComponent(s));
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/get/?s=waitlist" /></noscript>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-W5ZQ84TK"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
-    <div id="root"></div>
+    <p style="font-family: Arial, sans-serif; padding: 24px">
+      Swifflyy has moved: <a href="/get/?s=waitlist">get the app</a>.
+    </p>
   </body>
 </html>

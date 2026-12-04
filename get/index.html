@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf7ef" />
+
+    <!--
+      swifflyy.com/get — the one link we put everywhere (bios, reels, posters).
+      This inline script decides where the visitor goes BEFORE any bundle
+      loads, so phones are bounced in well under a second:
+
+        Android (any browser, in-app too)  → Google Play, with ?s= passed on
+                                             as the install referrer (UTM)
+        iPhone / iPad in Safari or Chrome   → app.swifflyy.com (the web app)
+        iPhone inside Instagram/FB/…        → stays here: "open in Safari"
+        desktop / anything else             → stays here: QR + both buttons
+
+      ?s=<source>  tags the visit (ig, yt, poster, join…; default "direct").
+      ?p=ios|android|desktop [&inapp=1]  previews a variant, never redirects.
+
+      When the iOS app is approved, point the iPhone branch at the App Store
+      here and every link already out in the world follows.
+      The React page (src/get.tsx) reads the decision from window.__swGet.
+    -->
+    <script>
+      (function () {
+        var PLAY = 'https://play.google.com/store/apps/details?id=com.swifflyy.app';
+        var WEB = 'https://app.swifflyy.com/';
+        var q = new URLSearchParams(location.search);
+        var s = (q.get('s') || q.get('utm_source') || 'direct').toLowerCase();
+        if (!/^[a-z0-9_-]{1,32}$/.test(s)) s = 'direct';
+
+        var ua = navigator.userAgent || '';
+        var ios =
+          /iPhone|iPad|iPod/i.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS "desktop" UA
+        var android = !ios && /Android/i.test(ua);
+        var inAppName = /Instagram/i.test(ua)
+          ? 'Instagram'
+          : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)
+            ? 'Facebook'
+            : /Snapchat/i.test(ua)
+              ? 'Snapchat'
+              : /LinkedInApp/i.test(ua)
+                ? 'LinkedIn'
+                : /musical_ly|Bytedance|TikTok/i.test(ua)
+                  ? 'TikTok'
+                  : /Twitter/i.test(ua)
+                    ? 'X'
+                    : /\bLine\//i.test(ua)
+                      ? 'LINE'
+                      : '';
+
+        var preview = q.get('p');
+        if (preview) {
+          ios = preview === 'ios';
+          android = preview === 'android';
+          inAppName = q.get('inapp') === '1' ? 'Instagram' : '';
+        }
+
+        var playUrl =
+          PLAY +
+          '&referrer=' +
+          encodeURIComponent('utm_source=' + s + '&utm_medium=get&utm_campaign=launch');
+        var target = preview ? null : android ? playUrl : ios && !inAppName ? WEB : null;
+
+        var g = (window.__swGet = {
+          source: s,
+          platform: ios ? 'ios' : android ? 'android' : 'desktop',
+          inAppName: inAppName,
+          playUrl: playUrl,
+          webUrl: WEB,
+          // iOS 17+: opens the URL in Safari from an in-app browser.
+          safariUrl: 'x-safari-' + WEB,
+          redirecting: !!target,
+        });
+
+        var dl = (window.dataLayer = window.dataLayer || []);
+        var ev = {
+          get_platform: g.platform,
+          get_source: s,
+          get_in_app: inAppName || 'none',
+        };
+        if (!target) {
+          ev.event = 'get_view';
+          dl.push(ev);
+          return;
+        }
+        // Give GTM a moment to record the hop, never more than ~0.7 s.
+        var done = false;
+        var go = function () {
+          if (done) return;
+          done = true;
+          location.replace(target);
+        };
+        ev.event = 'get_redirect';
+        ev.eventCallback = go;
+        ev.eventTimeout = 600;
+        dl.push(ev);
+        setTimeout(go, 700);
+      })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-W5ZQ84TK');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://swifflyy.com/get/" />
+    <!-- A redirector, not a page worth ranking: the landing page is the one to index. -->
+    <meta name="robots" content="noindex, follow" />
+
+    <title>Get Swifflyy - meet people where you are</title>
+    <meta
+      name="description"
+      content="Get Swifflyy, the location-first dating app: Google Play on Android, right in your browser on iPhone. Dropping on Church Street, Bengaluru."
+    />
+
+    <meta property="og:site_name" content="Swifflyy" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Get Swifflyy - drop a pin, meet who’s near" />
+    <meta
+      property="og:description"
+      content="Android: Google Play. iPhone: right in your browser, no download. Dropping on Church Street, Bengaluru."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swifflyy.com/get/" />
+    <meta property="og:image" content="https://swifflyy.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Get Swifflyy - drop a pin, meet who’s near" />
+    <meta
+      name="twitter:description"
+      content="Android: Google Play. iPhone: right in your browser, no download. Dropping on Church Street, Bengaluru."
+    />
+    <meta name="twitter:image" content="https://swifflyy.com/og-image.png" />
+
+    <link rel="preload" href="/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/assets/get-C5-9mTrM.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/index-CwOp52VR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dh359cbQ.css">
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-W5ZQ84TK"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="root">
+      <!-- No-JS fallback: both doors, plainly. -->
+      <noscript>
+        <p style="font-family: Arial, sans-serif; padding: 24px; line-height: 1.6">
+          Get Swifflyy:
+          <a href="https://play.google.com/store/apps/details?id=com.swifflyy.app">Android (Google Play)</a>
+          ·
+          <a href="https://app.swifflyy.com/">iPhone (open in your browser)</a>
+        </p>
+      </noscript>
+    </div>
+  </body>
+</html>

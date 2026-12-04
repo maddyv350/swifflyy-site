@@ -16,6 +16,8 @@
                                              as the install referrer (UTM)
         iPhone / iPad in Safari or Chrome   → app.swifflyy.com (the web app)
         iPhone inside Instagram/FB/…        → stays here: "open in Safari"
+                                              (Instagram: also an automatic
+                                              hop out, see `escapeUrl` below)
         desktop / anything else             → stays here: QR + both buttons
 
       ?s=<source>  tags the visit (ig, yt, poster, join…; default "direct").
@@ -67,14 +69,31 @@
           encodeURIComponent('utm_source=' + s + '&utm_medium=get&utm_campaign=launch');
         var target = preview ? null : android ? playUrl : ios && !inAppName ? WEB : null;
 
+        // Getting out of an in-app browser on iPhone (state of play, Dec 2026):
+        //  - Instagram blocks x-safari-https:// but honours its own
+        //    instagram://extbrowser/?url=… : it shows Meta's "open outside
+        //    Instagram?" sheet and, on one tap, opens the default browser.
+        //    A SCRIPTED navigation to it is silently dropped; a meta refresh
+        //    present while the page is parsed is reported to work without a
+        //    tap, so we write one in here (best effort — if it does nothing,
+        //    the page's button, a real tap, uses the same URL).
+        //  - Facebook / WhatsApp / Telegram still take x-safari-https://.
+        var escapeUrl =
+          inAppName === 'Instagram'
+            ? 'instagram://extbrowser/?url=' + encodeURIComponent(WEB)
+            : 'x-safari-' + WEB;
+        var autoEscape = !preview && ios && inAppName === 'Instagram';
+        if (autoEscape) {
+          document.write('<meta http-equiv="refresh" content="0;url=' + escapeUrl + '">');
+        }
+
         var g = (window.__swGet = {
           source: s,
           platform: ios ? 'ios' : android ? 'android' : 'desktop',
           inAppName: inAppName,
           playUrl: playUrl,
           webUrl: WEB,
-          // iOS 17+: opens the URL in Safari from an in-app browser.
-          safariUrl: 'x-safari-' + WEB,
+          escapeUrl: escapeUrl,
           redirecting: !!target,
         });
 
@@ -83,6 +102,7 @@
           get_platform: g.platform,
           get_source: s,
           get_in_app: inAppName || 'none',
+          get_auto_escape: autoEscape,
         };
         if (!target) {
           ev.event = 'get_view';
@@ -153,7 +173,7 @@
 
     <link rel="preload" href="/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="/assets/get-BMtHZHQl.js"></script>
+    <script type="module" crossorigin src="/assets/get-CdkIazs6.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/index-CZUaq2bY.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CEldl6CA.css">
   </head>
